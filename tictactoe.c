@@ -7,8 +7,8 @@ struct board {
 
 enum state {
     EMPTY = 0,
-    X = -1,   // human
-    O = 1     // AI
+    X = -1,
+    O = 1
 };
 
 enum turn {
@@ -16,16 +16,16 @@ enum turn {
     COM = 1
 };
 
-void initBoard(struct board* board);
-void gameLoop(struct board* board);
-void playerTurn(struct board* board);
-void COMTurn(struct board* board);
-int setSquare(struct board* board, int pos, int state);
-int validMove(struct board* board, int pos, int state);
-int minimax(struct board* board, int is_max);
-int endGame(struct board* board);
-int isDraw(struct board* board);
-void printBoard(struct board* board);
+void initBoard(struct board* b);
+void gameLoop(struct board* b);
+void playerTurn(struct board* b);
+void COMTurn(struct board* b);
+int setSquare(struct board* b, int pos, int state);
+int validMove(struct board* b, int pos, int state);
+int minimax(struct board* b, int is_max);
+int endGame(struct board* b);
+int isDraw(struct board* b);
+void printBoard(struct board* b);
 
 int main() {
     struct board* board = malloc(sizeof(struct board));
@@ -34,27 +34,27 @@ int main() {
     gameLoop(board);
 }
 
-void initBoard(struct board* board) {
+void initBoard(struct board* b) {
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-            board->grid[i][j] = EMPTY;
+            b->grid[i][j] = EMPTY;
         }
     }
 }
 
-void gameLoop(struct board* board) {
+void gameLoop(struct board* b) {
     while (1) {
-        playerTurn(board);
-        if (endGame(board) == -1) {
+        playerTurn(b);
+        if (endGame(b) == -1) {
             printf("Player wins\n");
             exit(EXIT_SUCCESS);
         }
-        if (isDraw(board)) {
+        if (isDraw(b)) {
             printf("Draw\n");
             exit(EXIT_SUCCESS);
         }
-        COMTurn(board);
-        if (endGame(board) == 1) {
+        COMTurn(b);
+        if (endGame(b) == 1) {
             printf("COM wins\n");
             exit(EXIT_SUCCESS);
         }
@@ -82,21 +82,21 @@ void COMTurn(struct board* b) {
         }
     }
 
-    int pos = (best_row * 3) + best_col;
-    setSquare(b, pos, O); //best move
+    int pos = (best_row * 3) + best_col; //position of best move
+    setSquare(b, pos, O); //do best move
     printBoard(b);
 }
 
 int minimax(struct board* b, int is_max) {
     int result = endGame(b); //check if game ended
-    if (result == 1) { //if player wins
+    if (result == 1) { //if ai wins
         return 10;
     }
-    if (result == -1) { //if ai wins
+    if (result == -1) { //if player wins
         return -10;
     }
 
-    if (isDraw(b)) {
+    if (isDraw(b)) { //if game is a draw
         return 0;
     }
 
@@ -227,16 +227,16 @@ int isDraw(struct board* b) {
     return 1;
 }
 
-void printBoard(struct board* board) {
+void printBoard(struct board* b) {
     printf("\n+---+---+---+\n");
     for (int i = 0; i < 3; i++) {
         printf("| ");
         for (int j = 0; j < 3; j++) {
-            if (board->grid[i][j] == EMPTY)
+            if (b->grid[i][j] == EMPTY)
                 printf(" ");
-            if (board->grid[i][j] == X)
+            if (b->grid[i][j] == X)
                 printf("X");
-            if (board->grid[i][j] == O)
+            if (b->grid[i][j] == O)
                 printf("O");
             printf(" | ");
         }
