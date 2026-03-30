@@ -141,7 +141,6 @@ void playerTurn(struct board* b) {
     int position;
     while (1) { //loop until valid input
         scanf("%d", &position);
-        printf("%d\n", position);
         if (setSquare(b, position - 1, X)) {
             printBoard(b);
             break;
