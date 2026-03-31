@@ -29,7 +29,6 @@ void printBoard(struct board* b);
 
 int main() {
     struct board* board = malloc(sizeof(struct board));
-    int turn = PLAYER;
     initBoard(board);
     gameLoop(board);
 }
