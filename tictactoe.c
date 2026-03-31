@@ -13,13 +13,13 @@ enum state {
 
 enum turn {
     PLAYER = -1,
-    COM = 1
+    AI = 1
 };
 
 void initBoard(struct board* b);
 void gameLoop(struct board* b);
 void playerTurn(struct board* b);
-void COMTurn(struct board* b);
+void AITurn(struct board* b);
 int setSquare(struct board* b, int pos, int state);
 int validMove(struct board* b, int pos, int state);
 int minimax(struct board* b, int is_max);
@@ -53,15 +53,15 @@ void gameLoop(struct board* b) {
             printf("Draw\n");
             exit(EXIT_SUCCESS);
         }
-        COMTurn(b);
+        AITurn(b);
         if (endGame(b) == 1) {
-            printf("COM wins\n");
+            printf("AI wins\n");
             exit(EXIT_SUCCESS);
         }
     }
 }
 
-void COMTurn(struct board* b) {
+void AITurn(struct board* b) {
     int best_score = -10000;
     int best_row = -1;
     int best_col = -1;
